@@ -1,0 +1,66 @@
+---
+# Document Metadata
+title: "A Comprehensive Guide to Professional PDF Documentation from Markdown Files Using Pandoc and LaTeX"
+subtitle: "Test Documentation Project"
+author: "Vladimir Rakov"
+date: "2025-09-24"
+institute: "Gibb, Bern"
+subject: "Technical Documentation"
+keywords: "Documentation, PDF, Markdown, Pandoc, LaTeX"
+
+# Document formatting
+documentclass: article
+fontsize: 11pt
+geometry: margin=2.5cm
+lang: en-US
+
+# Table of contents
+toc: true
+toc-depth: 3
+numbersections: true
+secnumdepth: 3
+
+# Template and styling
+template: eisvogel
+titlepage: true
+titlepage-color: "FFFFFF"
+titlepage-text-color: "2C5AA0"
+titlepage-rule-color: "2C5AA0"
+titlepage-rule-height: 2
+
+header-includes:
+  # Load essential packages
+  - \usepackage{tocbibind} # Add LOF, LOT, and bibliography to TOC
+  - \usepackage{booktabs} # Professional table formatting
+  - \usepackage{caption} # Enhanced caption handling
+  - \usepackage{tikz} # Advanced graphics and diagrams
+  - \usepackage{pgfgantt} # Gantt chart support
+  # Force page breaks before level 1 headers
+  - \let\oldsection\section
+  - \renewcommand{\section}{\clearpage\oldsection}
+
+# Logo placeholder
+logo: "images/logo-placeholder.png"
+logo-width: 100
+
+# Header and footer
+header-left: "\\leftmark"
+header-right: "\\thepage"
+footer-left: "Guide to Professional PDF Documentation \\linebreak Test Documentation Project"
+footer-right: "Vladimir Rakov \\linebreak \\today"
+
+# Code highlighting
+syntax-highlighting: true
+highlight-style: github
+
+# To allow separte pages after the TOC with these indexes
+lof: true # List of Figures
+lot: true # List of Tables
+
+# Bibliography settings
+bibliography: docs/references.bib
+
+# PDF properties
+pdf-engine: xelatex
+---
+
